@@ -16,9 +16,15 @@ licensing, compatibility, payments, settlement, or the public/private boundary.
 
 ## Decisions
 
-Routine changes are decided through pull-request review. Material architecture,
-protocol, compatibility, or governance changes require a written decision
-record in the relevant repository.
+Routine changes are decided through pull-request review. Material product,
+architecture, protocol, compatibility, boundary, or governance changes require
+an accepted typed artifact and bounded live roadmap in the relevant
+repository's AsDecided corpus before implementation.
+
+The public and private repositories maintain separate visibility-appropriate
+corpora. Public artifacts must explain the authority contributors need without
+copying confidential platform decisions. The private platform corpus remains
+authoritative for private implementation and operations.
 
 Maintainers may decline changes that are correct in isolation but conflict with
 the project's scope, safety model, compatibility commitments, or maintenance
