@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible problem in a public OEXL component
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, personal data, private repository contents, or security vulnerabilities. Report vulnerabilities privately.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Package, integration, command, or documentation area
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Minimal steps, input, and observed output
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, runtime, package manager, and other relevant versions
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Safety check
+      options:
+        - label: This report contains no credentials, private data, private code, or undisclosed vulnerability details.
+          required: true
