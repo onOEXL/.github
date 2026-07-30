@@ -48,17 +48,61 @@ Do not copy private artifacts into a public repository.
 Bounded maintenance that does not change product intent may state
 `Not applicable` in the pull-request authority section.
 
+## Commit and pull-request titles
+
+Every commit header and pull-request title uses:
+
+```text
+<type>(<scope>): <lower-case imperative summary>
+```
+
+Allowed types are `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`,
+`refactor`, `revert`, `style`, and `test`. A scope is required, must be
+lower-case kebab-case, and should identify the smallest stable subsystem.
+
+Canonical scopes include `engine`, `api`, `control`, `cli`, `web`, `database`,
+`ledger`, `venue`, `market`, `protocol`, `buzz`, `github`, `nwc`, `mcp`,
+`payments`, `wallet`, `runner`, `validation`, `certification`, `examples`,
+`infra`, `security`, `identity`, `staging`, `deps`, `release`, `ci`, `docs`,
+and `repo`.
+
+Use the type to describe the effect:
+
+```text
+feat(engine): rank eligible providers deterministically
+fix(github): reject stale acceptance receipts
+docs(protocol): define replay-safe webhook cursors
+chore(deps): update the pnpm lockfile
+ci(repo): enforce the AsDecided corpus gate
+```
+
+`chore(engine)` is appropriate for engine maintenance. Behaviour changes use
+`feat(engine)`, `fix(engine)`, `perf(engine)`, or `refactor(engine)`.
+
+Keep the complete header to 72 characters, start the summary in lower case, and
+do not end it with a full stop. Use `!` before the colon for an intentional
+breaking change.
+
+For material work, add the governing authority to the commit body:
+
+```text
+AsDecided-Artifact: ELAO-…
+AsDecided-Roadmap: <codename> (ELAO-…)
+```
+
 ## Pull requests
 
 1. Branch from the current default branch.
 2. Reference the governing AsDecided artifact and roadmap for material changes.
-3. Add or update tests for changed behaviour.
-4. Run the repository's documented checks, including its corpus gate.
-5. Explain the user impact, compatibility impact, trust-boundary impact, and
+3. Use the required Conventional Commit format for the pull-request title and
+   every commit.
+4. Add or update tests for changed behaviour.
+5. Run the repository's documented checks, including its corpus gate.
+6. Explain the user impact, compatibility impact, trust-boundary impact, and
    validation evidence.
-6. Disclose material AI assistance where relevant and take responsibility for
+7. Disclose material AI assistance where relevant and take responsibility for
    inspecting and testing the result.
-7. Add a Developer Certificate of Origin sign-off to every commit:
+8. Add a Developer Certificate of Origin sign-off to every commit:
 
    ```text
    Signed-off-by: Your Name <your-email@example.com>

@@ -30,6 +30,10 @@ Maintainers may decline changes that are correct in isolation but conflict with
 the project's scope, safety model, compatibility commitments, or maintenance
 capacity.
 
+Pull-request titles and commits use the organisation's scoped Conventional
+Commit standard. Because squash merges are the only merge method, the validated
+pull-request title becomes the permanent default-branch commit header.
+
 ## Releases
 
 Releases must be reproducible from a protected branch or tag, pass required

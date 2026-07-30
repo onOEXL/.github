@@ -21,6 +21,8 @@
 ## Checklist
 
 - [ ] I kept this pull request focused on one outcome.
+- [ ] The pull-request title and every commit use
+      `<type>(<scope>): <lower-case imperative summary>`.
 - [ ] I named the governing AsDecided artifact and roadmap, or explained why
       this is bounded maintenance.
 - [ ] I added or updated tests and documentation where needed.
